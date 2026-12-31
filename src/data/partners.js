@@ -5,6 +5,7 @@
 import cisco from '../assets/brands/cisco.svg'
 import dell from '../assets/brands/dell.svg'
 import godaddy from '../assets/brands/godaddy.svg'
+import hpe from '../assets/brands/hpe.svg'
 import huawei from '../assets/brands/huawei.svg'
 import microsoft from '../assets/brands/microsoft.svg'
 import namecheap from '../assets/brands/namecheap.svg'
@@ -14,7 +15,7 @@ export const partnersHeading = 'Our partners'
 
 export const partners = [
   { name: 'Dell', logo: dell, width: 72 },
-  { name: 'Hewlett Packard Enterprise', logo: null }, // waiting for the logo HPE introduced in June 2025
+  { name: 'Hewlett Packard Enterprise', logo: hpe, width: 128 }, // logo introduced in June 2025
   { name: 'Microsoft', logo: microsoft, width: 150 },
   { name: 'Oracle', logo: oracle, width: 142 },
   { name: 'Huawei', logo: huawei, width: 84 },
