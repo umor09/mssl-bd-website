@@ -46,7 +46,7 @@ main:focus { outline: 0; }
 .top { position: sticky; top: 0; z-index: 5; background: #fff; border-bottom: 1px solid var(--line); }
 .top .wrap { display: flex; align-items: center; justify-content: space-between; min-height: 76px; flex-wrap: wrap; }
 .logo { display: inline-flex; align-items: center; gap: 12px; color: var(--petrol); text-decoration: none; font-weight: 700; font-stretch: 108%; font-size: 16px; line-height: 1.15; }
-.logo svg { flex: none; }
+.logo img { flex: none; width: auto; height: 60px; }
 .top nav { display: flex; align-items: center; gap: 30px; }
 .top nav a:not(.btn) { display: flex; align-items: center; min-height: 44px; color: var(--ink); text-decoration: none; font-weight: 550; box-shadow: inset 0 0 0 transparent; }
 .top nav a:not(.btn):hover, .top nav a.active { box-shadow: inset 0 -3px var(--coral); }
@@ -231,6 +231,7 @@ pre { margin: 16px 0; padding: 16px; background: #fff; font: inherit; white-spac
 .foot { background: var(--deep); color: #c5dada; padding-block: 60px 26px; font-size: 16px; }
 .foot .wrap:first-child { display: grid; grid-template-columns: 1.1fr 1.5fr 1fr; gap: 40px clamp(28px, 5vw, 72px); }
 .foot .logo { color: #fff; margin-bottom: 18px; }
+.foot .logo img { box-sizing: content-box; padding: 8px 10px; border-radius: 6px; background: #fff; }
 .foot h2 { font-size: 18px; color: #fff; margin-bottom: 10px; }
 .foot a { color: inherit; }
 .foot li a { display: inline-flex; align-items: center; min-height: 36px; text-decoration: none; }
@@ -257,7 +258,9 @@ pre { margin: 16px 0; padding: 16px; background: #fff; font: inherit; white-spac
 @media (max-width: 720px) {
   .bar span, .bar a + a { display: none; }
   .menu { display: block; }
-  .top .wrap { padding-block: 14px; }
+  .top .wrap { padding-block: 10px; }
+  .top .logo { gap: 10px; }
+  .top .logo img { height: 52px; }
   .top nav { display: none; width: 100%; }
   .top nav.open { display: grid; gap: 4px; padding-top: 14px; }
   .top nav .btn { margin-top: 8px; }
@@ -279,4 +282,8 @@ pre { margin: 16px 0; padding: 16px; background: #fff; font: inherit; white-spac
   *, *::before, *::after { transition: none !important; }
   .partners li:hover { translate: none; }
   .partners li:hover img, .services li:hover img, .tiles li:hover img, .products li:hover .photo { scale: none; }
+}
+@media (max-width: 350px) {
+  .top .logo { gap: 8px; font-size: 14px; }
+  .top .logo img { height: 40px; }
 }
