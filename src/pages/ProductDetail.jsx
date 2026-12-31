@@ -1,7 +1,7 @@
 import { Link, useParams } from 'react-router'
 import Cta from '../components/Cta.jsx'
-import Faceplate from '../components/Faceplate.jsx'
 import ModelList from '../components/ModelList.jsx'
+import ProductArt from '../components/ProductArt.jsx'
 import ProductList from '../components/ProductList.jsx'
 import ServiceList from '../components/ServiceList.jsx'
 import { modelsIn } from '../data/models.js'
@@ -16,7 +16,7 @@ export default function ProductDetail() {
 
   return (
     <>
-      <section className="title product-title">
+      <section className="title plain product-title">
         <div className="wrap">
           <div>
             <Link className="back" to="/products">All products</Link>
@@ -27,8 +27,7 @@ export default function ProductDetail() {
             </div>
           </div>
           <div>
-            <Faceplate kind={product.art} />
-            <p className="note">Illustration of the product type.</p>
+            <ProductArt item={modelsIn(product.slug)[0]} credit />
           </div>
         </div>
       </section>

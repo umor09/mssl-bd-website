@@ -1,4 +1,5 @@
 import Cta from '../components/Cta.jsx'
+import PageTitle from '../components/PageTitle.jsx'
 import { company } from '../data/company.js'
 
 const principles = [
@@ -16,15 +17,12 @@ const promises = [
 export default function About() {
   return (
     <>
-      <section className="title">
-        <div className="wrap">
-          <h1>About us</h1>
-          <p>
-            {company.name} is an IT company in {company.country}. We supply servers, storage and
-            networks, keep them secure and supported, and develop software for the businesses that use them.
-          </p>
-        </div>
-      </section>
+      <PageTitle title="About us" image="team">
+        <p>
+          {company.name} is an IT company in {company.country}. We supply servers, storage and
+          networks, keep them secure and supported, and develop software for the businesses that use them.
+        </p>
+      </PageTitle>
       <section className="band">
         <div className="wrap split">
           <div>

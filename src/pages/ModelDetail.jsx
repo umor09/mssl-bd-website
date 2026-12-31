@@ -1,8 +1,9 @@
 import { Link, useParams } from 'react-router'
+import CompanyFact from '../components/CompanyFact.jsx'
 import Cta from '../components/Cta.jsx'
 import ModelList from '../components/ModelList.jsx'
 import ProductArt from '../components/ProductArt.jsx'
-import { fullName, modelBySlug, modelsIn } from '../data/models.js'
+import { fullName, makerOf, modelBySlug, modelsIn } from '../data/models.js'
 import { productBySlug } from '../data/products.js'
 import NotFound from './NotFound.jsx'
 
@@ -16,18 +17,27 @@ export default function ModelDetail() {
 
   return (
     <>
-      <section className="title product-title">
+      <section className="title plain product-title model">
         <div className="wrap">
+          <nav className="trail" aria-label="Breadcrumb">
+            <Link to="/products">Products</Link>
+            <Link to={`/products?category=${encodeURIComponent(range.category)}`}>{range.category}</Link>
+            <Link to={`/products/${range.slug}`}>{range.name}</Link>
+          </nav>
+          <div><ProductArt item={model} credit /></div>
           <div>
-            <Link className="back" to={`/products/${range.slug}`}>{range.name}</Link>
             <h1>{model.name}</h1>
             <p>{model.summary}</p>
-            <p>Model: <strong>{model.model}</strong></p>
+            <dl className="keys">
+              <div><dt>Model</dt><dd>{model.model}</dd></div>
+              <div><dt>Brand</dt><dd>{makerOf(model)}</dd></div>
+              {model.specs.slice(0, 2).map(([name, text]) => <div key={name}><dt>{name}</dt><dd>{text}</dd></div>)}
+            </dl>
             <div className="actions">
               <Link className="btn" to={`/contact?about=${encodeURIComponent(topic)}`}>Request a price</Link>
+              <span className="call">or call <CompanyFact field="phone" /></span>
             </div>
           </div>
-          <div><ProductArt item={model} note="Illustration, not a photo of this model." /></div>
         </div>
       </section>
       <section className="band">

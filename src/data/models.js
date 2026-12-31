@@ -560,3 +560,12 @@ export const modelsIn = (range) => models.filter((m) => m.range === range)
 export const modelBySlug = (range, slug) => models.find((m) => m.range === range && m.slug === slug)
 // The name with its model number, without saying the number twice.
 export const fullName = (m) => (m.name.includes(m.model) ? m.name : `${m.name} (${m.model})`)
+
+// The brand shown above a model's name. Windows is the one name that does not start with its maker.
+export const makerOf = (m) => m.name.split(' ')[0].replace('Windows', 'Microsoft')
+
+// Shown on the home page, one or two from each category.
+export const featured = [
+  'hpe-proliant-dl380-gen12', 'dell-poweredge-r770', 'cisco-c9300-48p', 'cisco-secure-firewall-1220cx',
+  'dell-powervault-me5224', 'huawei-oceanstor-5310', 'apc-smt3000rmi2uc', 'windows-server-2025-standard',
+].map((slug) => models.find((m) => m.slug === slug))

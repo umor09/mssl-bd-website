@@ -1,6 +1,7 @@
 import { Link, useParams } from 'react-router'
 import Cta from '../components/Cta.jsx'
 import Faqs from '../components/Faqs.jsx'
+import PageTitle from '../components/PageTitle.jsx'
 import ProductList from '../components/ProductList.jsx'
 import ServiceList from '../components/ServiceList.jsx'
 import Steps from '../components/Steps.jsx'
@@ -14,13 +15,12 @@ export default function ServiceDetail() {
 
   return (
     <>
-      <section className="title">
-        <div className="wrap">
-          <Link className="back" to="/services">All services</Link>
-          <h1>{service.name}</h1>
-          <p>{service.intro}</p>
+      <PageTitle title={service.name} image={service.slug} back={['/services', 'All services']}>
+        <p>{service.intro}</p>
+        <div className="actions">
+          <Link className="btn" to={`/contact?about=${encodeURIComponent(service.name)}`}>Request a quotation</Link>
         </div>
-      </section>
+      </PageTitle>
       <section className="band">
         <div className="wrap detail">
           <div>

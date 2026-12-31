@@ -1,4 +1,5 @@
 import Cta from '../components/Cta.jsx'
+import PageTitle from '../components/PageTitle.jsx'
 import ServiceList from '../components/ServiceList.jsx'
 import { serviceBySlug } from '../data/services.js'
 
@@ -11,12 +12,9 @@ const groups = [
 export default function Services() {
   return (
     <>
-      <section className="title">
-        <div className="wrap">
-          <h1>Services</h1>
-          <p>Nine services that cover the life of an IT system. Each page lists what is included and what you receive at the end.</p>
-        </div>
-      </section>
+      <PageTitle title="Services" image="network-management">
+        <p>Nine services that cover the life of an IT system. Each page lists what is included and what you receive at the end.</p>
+      </PageTitle>
       {groups.map(([name, text, slugs], i) => (
         <section key={name} className={i % 2 ? 'band ice' : 'band'}>
           <div className="wrap split">

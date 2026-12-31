@@ -1,46 +1,41 @@
-import { useState } from 'react'
+import { useCallback, useState } from 'react'
 import { photoCredits } from '../data/photo-credits.js'
+import { backdropStyle, readCorners } from '../lib/backdrop.js'
 import Faceplate from './Faceplate.jsx'
 
 const files = import.meta.glob('../assets/products/*.{jpg,jpeg,png,webp}', { eager: true, import: 'default' })
 const photos = Object.fromEntries(
   Object.entries(files).map(([path, url]) => [path.split('/').pop().replace(/\.\w+$/, ''), url]),
 )
+// In development only, a missing photo is looked up in dev-photos/<slug>.
+const photoFor = (slug) => photos[slug] ?? (import.meta.env.DEV ? `/dev-photos/${slug}` : null)
 
-function Drawing({ item, note }) {
+// A white frame of one fixed shape. Photos of any size fit inside it whole, and their own
+// background is matched to the frame. A drawing stands in when there is no photo.
+function Frame({ item, src }) {
+  const [look, setLook] = useState(null)
+  const ready = useCallback((img) => img?.complete && img.naturalWidth && setLook(backdropStyle(readCorners(img))), [])
+  // A cleared photo is always there. A development photo is hidden until it has loaded.
+  const shown = src && (look || photos[item.slug])
   return (
-    <>
-      <Faceplate kind={item.art} />
-      {note && <p className="note">{note}</p>}
-    </>
+    <div className="frame" style={look?.frame}>
+      {src && (
+        <img
+          className="photo" ref={ready} hidden={!shown} src={src} alt={item.name} style={look?.photo}
+          onLoad={(e) => ready(e.currentTarget)}
+        />
+      )}
+      {!shown && <Faceplate kind={item.art} />}
+    </div>
   )
 }
 
-// Development only: tries dev-photos/<slug> and keeps the drawing when there is no file.
-function DevPhoto({ item, note }) {
-  const [loaded, setLoaded] = useState(false)
+// "credit" shows the line the maker asks for under its photo.
+export default function ProductArt({ item, credit }) {
   return (
     <>
-      <img
-        className="photo" hidden={!loaded} src={`/dev-photos/${item.slug}`} alt={item.name}
-        onLoad={() => setLoaded(true)} onError={() => setLoaded(false)}
-      />
-      {loaded ? note && <p className="note">Development photo. Not cleared for the public site.</p> : <Drawing item={item} note={note} />}
+      <Frame key={item.slug} item={item} src={photoFor(item.slug)} />
+      {credit && photos[item.slug] && photoCredits[item.slug] && <p className="note">{photoCredits[item.slug]}</p>}
     </>
   )
-}
-
-// Shows the cleared photo when there is one, and the drawing when there is not.
-export default function ProductArt({ item, note }) {
-  const photo = photos[item.slug]
-  if (photo) {
-    const credit = photoCredits[item.slug]
-    return (
-      <>
-        <img className="photo" src={photo} alt={item.name} />
-        {credit && <p className="note">{credit}</p>}
-      </>
-    )
-  }
-  return import.meta.env.DEV ? <DevPhoto key={item.slug} item={item} note={note} /> : <Drawing item={item} note={note} />
 }

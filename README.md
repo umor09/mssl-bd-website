@@ -22,6 +22,7 @@ Needs a current Node.js LTS release.
 - `src/data/models.js`: the real models with specifications and sources. Each one creates its own page.
 - `src/assets/products/`: product photos, named after the model's slug. A drawing is shown until a photo is added. Credit lines go in `src/data/photo-credits.js`.
 - `dev-photos/`: photos that appear only in `npm run dev`. Git ignores them. See the README there.
+- `src/assets/photos/`: background photos. Each service uses the one named after its slug. Sources are in `CREDITS.md` there.
 - `src/data/products.js`: product ranges and categories, with buying advice.
 - `src/data/partners.js`: partner logos on the home page.
 

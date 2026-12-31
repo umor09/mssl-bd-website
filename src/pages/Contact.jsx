@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { useSearchParams } from 'react-router'
 import CompanyFact from '../components/CompanyFact.jsx'
+import PageTitle from '../components/PageTitle.jsx'
 import { company } from '../data/company.js'
 import { services } from '../data/services.js'
 import { composeEnquiry, mailtoHref } from '../lib/enquiry.js'
@@ -45,12 +46,9 @@ export default function Contact() {
 
   return (
     <>
-      <section className="title">
-        <div className="wrap">
-          <h1>Contact us</h1>
-          <p>Ask for a quotation, a site survey or advice on a problem you are having now.</p>
-        </div>
-      </section>
+      <PageTitle title="Contact us" image="help-desk-support">
+        <p>Ask for a quotation, a site survey or advice on a problem you are having now.</p>
+      </PageTitle>
       <section className="band">
         <div className="wrap contact">
           <form onSubmit={submit}>

@@ -1,5 +1,5 @@
 import { Link } from 'react-router'
-import { productBySlug } from '../data/products.js'
+import { makerOf } from '../data/models.js'
 import ProductArt from './ProductArt.jsx'
 
 export default function ModelList({ items, heading: Heading = 'h2' }) {
@@ -7,10 +7,15 @@ export default function ModelList({ items, heading: Heading = 'h2' }) {
     <ul className="products">
       {items.map((m) => (
         <li key={m.slug}>
-          <div className="art"><ProductArt item={m} /></div>
-          <Heading><Link to={`/products/${m.range}/${m.slug}`}>{m.name}</Link></Heading>
-          <p className="maker">{productBySlug(m.range).category} · Model {m.model}</p>
-          <p>{m.summary}</p>
+          <ProductArt item={m} />
+          <div className="text">
+            <p className="maker">{makerOf(m)}</p>
+            <Heading><Link to={`/products/${m.range}/${m.slug}`}>{m.name}</Link></Heading>
+            <p>{m.summary}</p>
+            <dl>
+              {m.specs.slice(0, 2).map(([name, text]) => <div key={name}><dt>{name}</dt><dd>{text}</dd></div>)}
+            </dl>
+          </div>
         </li>
       ))}
     </ul>
