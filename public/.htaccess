@@ -1,4 +1,5 @@
 # Settings for Apache and LiteSpeed hosting, such as cPanel.
+# This file is complete: it can replace the one on the server when a new version is uploaded.
 # The site must sit at the top of its domain or subdomain (for example in public_html).
 
 DirectoryIndex index.html
@@ -8,12 +9,20 @@ ErrorDocument 404 /404.html
 Options -Indexes
 ErrorDocument 403 /404.html
 
-# One address for the site: www goes to the plain domain. The certificate checks in
-# /.well-known/ are left alone, so that the www certificate can renew.
+# One address for the site: https://mssl-bd.com. Plain http and www both go there in one step.
+# The certificate checks in /.well-known/ are left alone, so that certificates can renew.
+# X-Forwarded-Proto prevents a redirect loop if a service such as Cloudflare is put in front.
+# Other host names on the same account are not redirected.
 <IfModule mod_rewrite.c>
   RewriteEngine On
-  RewriteCond %{HTTP_HOST} ^www\.mssl-bd\.com(:\d+)?$ [NC]
   RewriteCond %{REQUEST_URI} !^/\.well-known/
+  RewriteCond %{HTTP_HOST} ^www\.mssl-bd\.com(:\d+)?$ [NC]
+  RewriteRule ^ https://mssl-bd.com%{REQUEST_URI} [R=301,L]
+
+  RewriteCond %{REQUEST_URI} !^/\.well-known/
+  RewriteCond %{HTTP_HOST} ^mssl-bd\.com(:\d+)?$ [NC]
+  RewriteCond %{HTTPS} !=on
+  RewriteCond %{HTTP:X-Forwarded-Proto} !=https [NC]
   RewriteRule ^ https://mssl-bd.com%{REQUEST_URI} [R=301,L]
 </IfModule>
 

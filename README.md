@@ -23,7 +23,8 @@ Needs a current Node.js LTS release.
 On cPanel: open File Manager, go to the domain's folder (usually `public_html`), upload one zip and
 extract it there. The files must land directly in that folder, because page addresses start at the
 top of the domain. The zip includes `.htaccess`, which File Manager hides until you turn on
-"Show Hidden Files" in its settings. It sets the page shown for unknown addresses.
+"Show Hidden Files" in its settings. It sets the page shown for unknown
+addresses and the redirects to https://mssl-bd.com, and it can replace the file already on the server.
 
 ## Change the content
 
