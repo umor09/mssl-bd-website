@@ -8,6 +8,6 @@ export const company = {
   email: 'info@mssl-bd.com',
   phone: '+880 1780 369437',
   address: 'Kawran Bazar, Dhaka, Bangladesh',
-  hours: null, // e.g. 'Saturday to Thursday, 9:00 AM to 6:00 PM'
+  hours: 'Sunday to Thursday, 9:00 AM to 5:00 PM',
   social: [], // e.g. { name: 'LinkedIn', url: 'https://…' }
 }

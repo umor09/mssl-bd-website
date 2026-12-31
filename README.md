@@ -23,6 +23,6 @@ Needs a current Node.js LTS release.
 
 ## Before launch
 
-- Add the office hours in `company.js`. The contact form opens the visitor's email app, addressed to the email there.
+- The contact form opens the visitor's email app, addressed to the email in `company.js`, so make sure that mailbox exists.
 - Confirm the product ranges and the service and handover descriptions. They are draft copy.
 - Set the host to serve `404.html` for unknown addresses.
