@@ -4,3 +4,7 @@ dist-ssr
 dist-preview
 *.local
 .DS_Store
+
+# Photos for local development only. Never commit them: the repository is public.
+dev-photos/*
+!dev-photos/README.md
