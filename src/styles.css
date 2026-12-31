@@ -286,4 +286,5 @@ pre { margin: 16px 0; padding: 16px; background: #fff; font: inherit; white-spac
 @media (max-width: 350px) {
   .top .logo { gap: 8px; font-size: 14px; }
   .top .logo img { height: 40px; }
+  .menu { padding: 0 11px; }
 }
