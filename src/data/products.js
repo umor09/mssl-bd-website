@@ -1,7 +1,8 @@
 // Product ranges the company can quote for. Confirm this list before launch.
 // Each entry creates its own page at /products/<slug>.
-// Facts were checked against the makers' sites in December 2026. Model numbers and
-// prices change often, so they are left to the quotation.
+// Key facts for HPE MSA, Dell PowerVault, Cisco routers and firewalls, Windows Server,
+// Microsoft 365 and Oracle were checked on the makers' sites in December 2026. The other
+// entries are general descriptions to confirm. Model numbers and prices are left out.
 export const categories = ['Servers', 'Storage', 'Networking', 'Security', 'Power and racks', 'Software']
 
 export const products = [
