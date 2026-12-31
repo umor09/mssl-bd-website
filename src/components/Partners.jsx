@@ -6,7 +6,7 @@ export default function Partners() {
       <div className="wrap">
         <div className="head">
           <h2>{partnersHeading}</h2>
-          <p>Hardware and software from makers your team already knows.</p>
+          <p>Companies behind the hardware, software and online services we work with.</p>
         </div>
         <ul className="partners">
           {partners.map((p) => (
