@@ -4,6 +4,19 @@
 DirectoryIndex index.html
 ErrorDocument 404 /404.html
 
+# No file lists for folders without a page, such as /assets/. They show the 404 page.
+Options -Indexes
+ErrorDocument 403 /404.html
+
+# One address for the site: www goes to the plain domain. The certificate checks in
+# /.well-known/ are left alone, so that the www certificate can renew.
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteCond %{HTTP_HOST} ^www\.mssl-bd\.com(:\d+)?$ [NC]
+  RewriteCond %{REQUEST_URI} !^/\.well-known/
+  RewriteRule ^ https://mssl-bd.com%{REQUEST_URI} [R=301,L]
+</IfModule>
+
 <IfModule mod_mime.c>
   AddType image/webp .webp
   AddType image/svg+xml .svg
