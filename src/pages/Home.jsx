@@ -1,6 +1,7 @@
 import { Link } from 'react-router'
 import Cta from '../components/Cta.jsx'
 import Faceplate from '../components/Faceplate.jsx'
+import Partners from '../components/Partners.jsx'
 import Rack from '../components/Rack.jsx'
 import ServiceList from '../components/ServiceList.jsx'
 import Steps from '../components/Steps.jsx'
@@ -74,6 +75,8 @@ export default function Home() {
           <Steps items={steps} />
         </div>
       </section>
+
+      <Partners />
 
       <Cta title="Tell us what you need to run" text="Send the number of users, the applications and any deadline. We will come back with questions or a price." />
     </>
