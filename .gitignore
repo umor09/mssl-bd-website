@@ -2,9 +2,10 @@ node_modules
 dist
 dist-ssr
 dist-preview
+*.zip
 *.local
 .DS_Store
 
-# Photos for local development only. Never commit them: the repository is public.
+# Photos kept on the computer only. Never commit them: the repository is public.
 dev-photos/*
 !dev-photos/README.md

@@ -1,9 +1,10 @@
-# Photos for local development only
+# Photos that stay out of the repository
 
 Save a photo here under the model's slug, for example `dell-poweredge-r770.png`.
 It then replaces the drawing in `npm run dev`. Types: jpg, jpeg, png, webp.
 
-Git ignores the photos, and `npm run build` never includes this folder. When a photo is
+Git ignores the photos, and `npm run build` never includes this folder. `npm run build:photos` and
+`npm run zip:photos` do include it. When a photo is
 cleared for public use, move it to `src/assets/products/`.
 
 ## Photo links found on the makers' pages

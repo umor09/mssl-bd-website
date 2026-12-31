@@ -28,7 +28,13 @@ const devPhotos = {
   },
 }
 
+// "photos" mode adds the images in dev-photos to the built site. Every other build leaves them out.
+const withPhotos = {
+  alias: [{ find: /^\.\/extra-photos\.js$/, replacement: fileURLToPath(new URL('src/lib/extra-photos.included.js', import.meta.url)) }],
+}
+
 // "preview" mode packs the whole site into one HTML file that can be shared for review.
 export default defineConfig(({ mode }) => ({
+  resolve: mode === 'photos' ? withPhotos : {},
   plugins: [react(), devPhotos, mode === 'preview' && viteSingleFile()],
 }))

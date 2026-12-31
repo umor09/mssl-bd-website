@@ -1,12 +1,9 @@
 import { useCallback, useState } from 'react'
 import { photoCredits } from '../data/photo-credits.js'
 import { backdropStyle, readCorners } from '../lib/backdrop.js'
+import { photos } from '../lib/product-photos.js'
 import Faceplate from './Faceplate.jsx'
 
-const files = import.meta.glob('../assets/products/*.{jpg,jpeg,png,webp}', { eager: true, import: 'default' })
-const photos = Object.fromEntries(
-  Object.entries(files).map(([path, url]) => [path.split('/').pop().replace(/\.\w+$/, ''), url]),
-)
 // In development only, a missing photo is looked up in dev-photos/<slug>.
 const photoFor = (slug) => photos[slug] ?? (import.meta.env.DEV ? `/dev-photos/${slug}` : null)
 
@@ -21,7 +18,7 @@ function Frame({ item, src }) {
     <div className="frame" style={look?.frame}>
       {src && (
         <img
-          className="photo" ref={ready} hidden={!shown} src={src} alt={item.name} style={look?.photo}
+          className="photo" loading={photos[item.slug] && 'lazy'} ref={ready} hidden={!shown} src={src} alt={item.name} style={look?.photo}
           onLoad={(e) => ready(e.currentTarget)}
         />
       )}

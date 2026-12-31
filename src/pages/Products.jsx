@@ -5,6 +5,7 @@ import ModelList from '../components/ModelList.jsx'
 import { makerOf, models } from '../data/models.js'
 import { categories, productBySlug, products } from '../data/products.js'
 import { findModels } from '../lib/find.js'
+import { photos } from '../lib/product-photos.js'
 
 const all = models.map((m) => ({ ...m, category: productBySlug(m.range).category, maker: makerOf(m) }))
 const makers = [...new Set(all.map((m) => m.maker))].sort()
@@ -63,7 +64,7 @@ export default function Products() {
               </div>
             </div>
           )}
-          <p className="note">Where a photo is not available, a drawing shows the type of product.</p>
+          {shown.some((m) => !photos[m.slug]) && <p className="note">Where a photo is not available, a drawing shows the type of product.</p>}
           <h2 className="guides">Buying guides</h2>
           <ul className="also">
             {ranges.map((p) => <li key={p.slug}><Link to={`/products/${p.slug}`}>{p.name}</Link></li>)}

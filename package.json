@@ -6,6 +6,9 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build && vite build --ssr src/entry-server.jsx --outDir dist-ssr && node scripts/prerender.mjs",
+    "build:photos": "vite build --mode photos && vite build --mode photos --ssr src/entry-server.jsx --outDir dist-ssr && node scripts/prerender.mjs",
+    "zip": "npm run build && node scripts/zip.mjs mssl-website.zip",
+    "zip:photos": "npm run build:photos && node scripts/zip.mjs mssl-website-with-photos.zip",
     "build:preview": "vite build --mode preview --outDir dist-preview",
     "preview": "vite preview",
     "lint": "oxlint src scripts test",
