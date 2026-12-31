@@ -1,5 +1,4 @@
-import { Link } from 'react-router'
-import { alsoSupplied, partners, partnersHeading } from '../data/partners.js'
+import { partners, partnersHeading } from '../data/partners.js'
 
 export default function Partners() {
   return (
@@ -23,11 +22,6 @@ export default function Partners() {
             </li>
           ))}
         </ul>
-        {alsoSupplied.map((brand) => (
-          <p key={brand} className="supply">
-            We also supply {brand} products. <Link to={`/products?brand=${encodeURIComponent(brand)}`}>See {brand} products</Link>
-          </p>
-        ))}
       </div>
     </section>
   )

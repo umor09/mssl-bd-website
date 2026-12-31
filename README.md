@@ -34,12 +34,12 @@ top of the domain. The zip includes `.htaccess`, which File Manager hides until 
 - `dev-photos/`: photos that appear only in `npm run dev` and the `:photos` builds. Git ignores them. See the README there.
 - `src/assets/photos/`: background photos. Each service uses the one named after its slug. Sources are in `CREDITS.md` there.
 - `src/data/products.js`: product ranges and categories, with buying advice.
-- `src/data/partners.js`: partner logos on the home page.
+- `src/data/partners.js`: brand logos on the home page.
 
 ## Before launch
 
 - The contact form opens the visitor's email app, addressed to the email in `company.js`, so make sure that mailbox exists.
-- Check each maker's rules for using its name and logo as a partner.
+- Check each maker's rules for using its name and logo.
 - Remove models you do not sell, and check that the rest are still current.
 - Confirm the service and handover descriptions. They are draft copy.
 - On a host that is not Apache or LiteSpeed, set it to serve `404.html` for unknown addresses.
