@@ -13,18 +13,23 @@ const makers = [...new Set(all.map((m) => m.maker))].sort()
 export default function Products() {
   const [params, setParams] = useSearchParams()
   const wanted = params.get('category')
+  const brand = params.get('brand')
   const [category, setCategory] = useState(null)
   const [maker, setMaker] = useState('')
   const [text, setText] = useState('')
 
   // Read after mounting, because the prerendered page always lists everything.
   useEffect(() => setCategory(categories.includes(wanted) ? wanted : null), [wanted])
+  useEffect(() => setMaker(makers.includes(brand) ? brand : ''), [brand])
 
-  const choose = (c) => setParams(c ? { category: c } : {}, { replace: true, preventScrollReset: true })
+  const show = (next) => {
+    const wantedNow = Object.entries({ category, brand: maker, ...next }).filter(([, value]) => value)
+    setParams(Object.fromEntries(wantedNow), { replace: true, preventScrollReset: true })
+  }
   const found = findModels(all, { maker, text })
   const shown = category ? found.filter((m) => m.category === category) : found
   const ranges = products.filter((p) => !category || p.category === category)
-  const clear = () => { setMaker(''); setText(''); choose(null) }
+  const clear = () => { setText(''); show({ category: null, brand: '' }) }
 
   return (
     <>
@@ -39,14 +44,14 @@ export default function Products() {
           <label>Search<input type="search" value={text} onChange={(e) => setText(e.target.value)} placeholder="Name, model or feature" /></label>
           <label>
             Brand
-            <select value={maker} onChange={(e) => setMaker(e.target.value)}>
+            <select value={maker} onChange={(e) => show({ brand: e.target.value })}>
               <option value="">All brands</option>
               {makers.map((m) => <option key={m}>{m}</option>)}
             </select>
           </label>
           <div className="filter" role="group" aria-label="Filter by category">
             {[null, ...categories].map((c) => (
-              <button key={c ?? 'all'} type="button" aria-pressed={category === c} onClick={() => choose(c)}>
+              <button key={c ?? 'all'} type="button" aria-pressed={category === c} onClick={() => show({ category: c })}>
                 {c ?? 'All categories'} <span>{c ? found.filter((m) => m.category === c).length : found.length}</span>
               </button>
             ))}

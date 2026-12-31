@@ -29,3 +29,6 @@ export const partners = [
   { name: 'GoDaddy', logo: godaddy, width: 76 },
   ...(import.meta.env.DEV ? devOnly() : []),
 ]
+
+// Brands we sell that have no logo above. They get one line of text under the logos.
+export const alsoSupplied = ['Cisco'].filter((brand) => !partners.some((p) => p.name === brand))

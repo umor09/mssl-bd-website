@@ -134,6 +134,8 @@ main:focus { outline: 0; }
 .partners strong { grid-row: 1 / -1; align-self: center; font-size: 19px; line-height: 1.2; color: var(--ink); }
 .partners div { display: grid; place-items: center; width: 100%; }
 .partners img { display: block; max-width: 100%; height: auto; transition: scale .25s ease-out; }
+.supply { max-width: none; margin-top: 26px; text-align: center; }
+.supply a { display: inline-flex; align-items: center; min-height: 44px; margin-left: 6px; font-weight: 650; }
 @media (hover: hover) {
   .partners li:hover { translate: 0 -6px; box-shadow: 0 12px 24px rgb(12 58 67 / .18); }
   .partners li:hover img { scale: 1.12; }
