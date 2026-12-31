@@ -19,7 +19,7 @@ Needs a current Node.js LTS release.
 
 - `src/data/company.js`: phone, email, address, hours and social links. Values left as `null` show as "to be added" on the site.
 - `src/data/services.js`: the nine services. Each entry creates its own page.
-- `src/data/products.js`: product ranges and categories.
+- `src/data/products.js`: product ranges and categories. Each range creates its own page.
 
 ## Before launch
 

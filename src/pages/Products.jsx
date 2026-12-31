@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
-import { Link, useSearchParams } from 'react-router'
+import { useSearchParams } from 'react-router'
 import Cta from '../components/Cta.jsx'
-import Faceplate from '../components/Faceplate.jsx'
+import ProductList from '../components/ProductList.jsx'
 import { categories, products } from '../data/products.js'
 
 export default function Products() {
@@ -20,7 +20,7 @@ export default function Products() {
       <section className="title">
         <div className="wrap">
           <h1>Products</h1>
-          <p>Product ranges we can quote, supply and install. Prices depend on configuration, so each one is by quotation.</p>
+          <p>Product ranges we can quote, supply and install. Prices depend on configuration, so each one is by quotation. Open a range to see what it does and how to choose.</p>
         </div>
       </section>
       <section className="band">
@@ -32,19 +32,7 @@ export default function Products() {
             ))}
           </div>
           <p className="count" role="status">{shown.length} product ranges</p>
-          <ul className="products">
-            {shown.map((p) => (
-              <li key={p.name}>
-                <div className="art"><Faceplate kind={p.art} /></div>
-                <h2>{p.name}</h2>
-                <p className="maker">{p.maker} · {p.category}</p>
-                <p>{p.use}</p>
-                <Link className="more" to={`/contact?about=${encodeURIComponent(p.name)}`} aria-label={`Request a price for ${p.name}`}>
-                  Request a price
-                </Link>
-              </li>
-            ))}
-          </ul>
+          <ProductList items={shown} />
           <p className="note">Drawings show the type of equipment, not the exact model.</p>
         </div>
       </section>

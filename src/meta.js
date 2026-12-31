@@ -1,4 +1,5 @@
 import { company } from './data/company.js'
+import { productBySlug, products } from './data/products.js'
 import { serviceBySlug, services } from './data/services.js'
 
 const pages = {
@@ -12,13 +13,20 @@ const pages = {
   '/contact': ['Contact', `Ask ${company.name} for a quotation, a site survey or technical advice.`],
 }
 
-export const paths = [...Object.keys(pages), ...services.map((s) => `/services/${s.slug}`)]
+export const paths = [
+  ...Object.keys(pages),
+  ...products.map((p) => `/products/${p.slug}`),
+  ...services.map((s) => `/services/${s.slug}`),
+]
 
 export function metaFor(pathname) {
   const path = pathname.replace(/\/+$/, '') || '/'
-  const service = path.startsWith('/services/') && serviceBySlug(path.slice('/services/'.length))
-  const [title, description] = service
-    ? [service.name, service.short]
-    : pages[path] ?? ['Page not found', 'This page does not exist.']
+  const [, section, slug] = path.split('/')
+  const service = section === 'services' && serviceBySlug(slug)
+  const product = section === 'products' && productBySlug(slug)
+  const [title, description] =
+    (service && [service.name, service.short]) ||
+    (product && [product.name, product.use]) ||
+    pages[path] || ['Page not found', 'This page does not exist.']
   return { title: path === '/' ? title : `${title} | ${company.name}`, description }
 }

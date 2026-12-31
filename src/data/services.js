@@ -13,6 +13,18 @@ export const services = [
     ],
     handover: ['Rack layout and cable schedule', 'Asset list with serial numbers', 'Test results', 'Administrator accounts in your name'],
     fits: 'New offices, branch openings, and server rooms that grew without a plan.',
+    steps: [
+      ['Survey', 'We visit the site, measure the space and list the equipment you will keep.'],
+      ['Design', 'You approve the rack layout, power plan and equipment list.'],
+      ['Install', 'We mount, cable, label and configure, outside working hours where needed.'],
+      ['Test', 'We check failover, backup power and network speed, then hand over.'],
+    ],
+    faqs: [
+      ['Can you use equipment we already own?', 'Yes, if it is in good condition and still supported by its maker. The survey shows what can stay.'],
+      ['Do we need a separate server room?', 'Not always. A ventilated, lockable cabinet can be enough for a small office.'],
+      ['Will our staff have to stop work?', 'We plan the change-over with you, so the interruption falls at a quiet time.'],
+    ],
+    products: ['dell-poweredge', 'server-racks-and-cabling', 'rack-ups-systems'],
     related: ['network-management', 'data-backup-recovery'],
   },
   {
@@ -29,6 +41,18 @@ export const services = [
     ],
     handover: ['Network diagram', 'IP address and VLAN plan', 'Configuration backups', 'Monitoring access'],
     fits: 'Offices with slow or unreliable connections, and companies linking several sites.',
+    steps: [
+      ['Map', 'We record every device, link and address on the network today.'],
+      ['Fix', 'Faults and weak points are corrected in order of their effect on users.'],
+      ['Monitor', 'Alerts are set for links, devices and traffic levels.'],
+      ['Maintain', 'Configurations are backed up and updates are planned.'],
+    ],
+    faqs: [
+      ['Our internet is slow. Is it the provider?', 'Sometimes. We measure the line, the Wi-Fi and the internal network separately, so you know which one to fix.'],
+      ['Can you manage equipment from different makers?', 'Yes. We check each device first and tell you if one can no longer be updated.'],
+      ['Can guests use our Wi-Fi safely?', 'Yes. Guests get their own network with no route to your servers.'],
+    ],
+    products: ['cisco-catalyst', 'huawei-cloudengine', 'cisco-routers'],
     related: ['cybersecurity', 'it-infrastructure-setup'],
   },
   {
@@ -45,6 +69,18 @@ export const services = [
     ],
     handover: ['Firewall rule set with reasons', 'List of findings and fixes', 'Access rights register', 'Incident contact plan'],
     fits: 'Businesses that hold customer data, take payments, or must answer an audit.',
+    steps: [
+      ['Review', 'We check your exposure from outside and inside, with your written permission.'],
+      ['Prioritise', 'Findings are ranked by the damage they could cause.'],
+      ['Protect', 'We close gaps, tighten access and deploy firewall and endpoint protection.'],
+      ['Watch', 'Alerts go to a named person, with agreed steps for an incident.'],
+    ],
+    faqs: [
+      ['Are small companies really a target?', 'Yes. Many attacks are automated and look for any system with a known weakness.'],
+      ['Is a firewall enough?', 'No. Stolen passwords and infected attachments can get past it, so devices and accounts need protection too.'],
+      ['What should we do first?', 'Turn on multi-factor sign-in, install updates and confirm that a backup can be restored.'],
+    ],
+    products: ['cisco-secure-firewall', 'microsoft-defender', 'cisco-routers'],
     related: ['network-management', 'data-backup-recovery'],
   },
   {
@@ -61,6 +97,18 @@ export const services = [
     ],
     handover: ['Migration plan', 'Cost estimate by service', 'Administrator ownership of every account', 'User guide'],
     fits: 'Teams working from several places, and companies due to replace old servers.',
+    steps: [
+      ['Assess', 'We list your systems and mark which ones suit the cloud.'],
+      ['Plan', 'You see the monthly cost, the order of moves and the way back.'],
+      ['Move', 'Data goes across in stages, starting with a small test group.'],
+      ['Settle', 'We train users, check the bills and retire the old system.'],
+    ],
+    faqs: [
+      ['Will the cloud cost less?', 'It depends. It removes the hardware purchase but adds a monthly bill, so we compare both over several years.'],
+      ['Who owns the accounts?', 'You do. They are registered to your company, and you hold the main administrator account.'],
+      ['What if our internet goes down?', 'Some work can continue offline. For the rest, we recommend a second internet link.'],
+    ],
+    products: ['microsoft-365', 'windows-server', 'microsoft-defender'],
     related: ['data-backup-recovery', 'it-consulting'],
   },
   {
@@ -77,6 +125,18 @@ export const services = [
     ],
     handover: ['Backup schedule and retention policy', 'Restore test record', 'Written recovery steps', 'Encryption keys held by you'],
     fits: 'Any business that could not work for a day without its files or database.',
+    steps: [
+      ['Set targets', 'You decide how much data you can lose and how long you can wait.'],
+      ['Design', 'We choose the media, schedule and second location to meet those targets.'],
+      ['Protect', 'Backups start, with encryption and alerts for failures.'],
+      ['Prove', 'We restore real data and record how long it took.'],
+    ],
+    faqs: [
+      ['Is copying files to a USB drive enough?', 'No. A drive kept next to the server can be lost in the same fire, theft or ransomware attack.'],
+      ['Does Microsoft 365 need a backup?', 'It has recovery features with time limits. If you need longer or separate copies, plan a backup for it.'],
+      ['How often should restores be tested?', 'On a regular schedule, and after any major change to your systems.'],
+    ],
+    products: ['hpe-msa', 'dell-powervault-me', 'oracle-database'],
     related: ['managed-it-services', 'cloud-services'],
   },
   {
@@ -93,6 +153,18 @@ export const services = [
     ],
     handover: ['Source code', 'Database design', 'Deployment steps', 'User and administrator guides'],
     fits: 'Companies running key processes on spreadsheets, paper or outdated software.',
+    steps: [
+      ['Understand', 'We sit with the people who do the work and write down each step.'],
+      ['Design', 'You review screens and a fixed scope before coding starts.'],
+      ['Build', 'You see working software at regular stages and can correct it early.'],
+      ['Launch', 'We move your data, train users and stay close for the first weeks.'],
+    ],
+    faqs: [
+      ['Which technology do you use?', 'We choose it for each project. Java Spring Boot, React, Android, MySQL and Oracle are typical choices.'],
+      ['Can you improve software we already have?', 'Often, yes. We need the source code and a review before we can say whether to improve or replace it.'],
+      ['Who owns the source code?', 'Ownership is written into the agreement, and the code is part of the handover.'],
+    ],
+    products: ['oracle-database', 'windows-server', 'dell-poweredge'],
     related: ['cloud-services', 'it-consulting'],
   },
   {
@@ -109,6 +181,18 @@ export const services = [
     ],
     handover: ['Service agreement with response times', 'Regular health report', 'Up-to-date asset register', 'Renewal calendar'],
     fits: 'Companies with no IT department, or with a small one that is always firefighting.',
+    steps: [
+      ['Record', 'We build a register of equipment, licences and warranties.'],
+      ['Stabilise', 'Urgent risks, such as missing backups and updates, are dealt with first.'],
+      ['Operate', 'Monitoring, patching and visits follow an agreed calendar.'],
+      ['Report', 'You receive a regular summary with the next recommended steps.'],
+    ],
+    faqs: [
+      ['Do we still need our own IT person?', 'That is up to you. We can work alongside your staff or cover the whole role.'],
+      ['What does the agreement cover?', 'It lists the sites, systems, working hours, response times and anything left out.'],
+      ['Can we leave later?', 'Yes, under the agreement’s notice terms. Your documents and accounts are already yours.'],
+    ],
+    products: ['microsoft-defender', 'rack-ups-systems', 'hpe-proliant-dl'],
     related: ['help-desk-support', 'network-management'],
   },
   {
@@ -125,6 +209,18 @@ export const services = [
     ],
     handover: ['Support contact for all staff', 'Priority levels and response times', 'Summary of requests', 'List of recurring faults'],
     fits: 'Offices where the same person fixes computers and does another full-time job.',
+    steps: [
+      ['Report', 'Staff raise a request by phone or email.'],
+      ['Prioritise', 'A stopped office comes before a slow printer.'],
+      ['Resolve', 'We connect remotely first, and visit when hands are needed.'],
+      ['Confirm', 'The request is closed when the user agrees that it works.'],
+    ],
+    faqs: [
+      ['Is remote support safe?', 'The user approves the connection and can watch the whole session.'],
+      ['Do you support personal devices?', 'Only where your company policy allows it, and only for work accounts.'],
+      ['What are your support hours?', 'They are set in your support agreement, to match your working hours.'],
+    ],
+    products: ['microsoft-365', 'microsoft-defender', 'hpe-proliant-ml'],
     related: ['managed-it-services', 'cybersecurity'],
   },
   {
@@ -141,6 +237,18 @@ export const services = [
     ],
     handover: ['Assessment report', 'Prioritised roadmap', 'Budget by year', 'Technical specifications'],
     fits: 'Owners and managers facing a large IT purchase or a change of direction.',
+    steps: [
+      ['Listen', 'We talk to management and to the people who use the systems.'],
+      ['Assess', 'We check the age, cost and risk of what you have.'],
+      ['Recommend', 'You get options with costs, benefits and drawbacks.'],
+      ['Follow through', 'We can write the specification and check what suppliers deliver.'],
+    ],
+    faqs: [
+      ['Do we have to buy from you afterwards?', 'No. The report and specification are yours to use with any supplier.'],
+      ['How should we prepare?', 'Collect your equipment list, licence papers and recent IT bills, even if they are incomplete.'],
+      ['Can you help with a tender?', 'Yes. We can write the technical requirements so that bids can be compared fairly.'],
+    ],
+    products: ['windows-server', 'dell-poweredge', 'cisco-catalyst'],
     related: ['it-infrastructure-setup', 'cloud-services'],
   },
 ]

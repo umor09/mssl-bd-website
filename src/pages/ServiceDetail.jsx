@@ -1,6 +1,10 @@
 import { Link, useParams } from 'react-router'
 import Cta from '../components/Cta.jsx'
+import Faqs from '../components/Faqs.jsx'
+import ProductList from '../components/ProductList.jsx'
 import ServiceList from '../components/ServiceList.jsx'
+import Steps from '../components/Steps.jsx'
+import { productBySlug } from '../data/products.js'
 import { serviceBySlug } from '../data/services.js'
 import NotFound from './NotFound.jsx'
 
@@ -34,6 +38,24 @@ export default function ServiceDetail() {
         </div>
       </section>
       <section className="band ice">
+        <div className="wrap">
+          <div className="head"><h2>How the work goes</h2></div>
+          <Steps items={service.steps} />
+        </div>
+      </section>
+      <section className="band">
+        <div className="wrap split">
+          <h2>Common questions</h2>
+          <Faqs items={service.faqs} />
+        </div>
+      </section>
+      <section className="band ice">
+        <div className="wrap">
+          <div className="head"><h2>Products used for this service</h2></div>
+          <ProductList items={service.products.map(productBySlug)} heading="h3" />
+        </div>
+      </section>
+      <section className="band">
         <div className="wrap">
           <div className="head"><h2>Often combined with</h2></div>
           <ServiceList items={service.related.map(serviceBySlug)} />

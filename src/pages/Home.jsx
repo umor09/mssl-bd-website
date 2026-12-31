@@ -3,6 +3,7 @@ import Cta from '../components/Cta.jsx'
 import Faceplate from '../components/Faceplate.jsx'
 import Rack from '../components/Rack.jsx'
 import ServiceList from '../components/ServiceList.jsx'
+import Steps from '../components/Steps.jsx'
 import { categories, products } from '../data/products.js'
 import { services } from '../data/services.js'
 
@@ -70,9 +71,7 @@ export default function Home() {
             <h2>How a project runs</h2>
             <p>The same four steps for a single server or a complete office.</p>
           </div>
-          <ol className="steps">
-            {steps.map(([name, text]) => <li key={name}><h3>{name}</h3><p>{text}</p></li>)}
-          </ol>
+          <Steps items={steps} />
         </div>
       </section>
 
