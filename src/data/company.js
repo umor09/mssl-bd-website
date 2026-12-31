@@ -7,7 +7,7 @@ export const company = {
   country: 'Bangladesh',
   email: 'info@mssl-bd.com',
   phone: '+880 1780 369437',
-  address: null, // e.g. 'House, road, area, Dhaka'
+  address: 'Kawran Bazar, Dhaka, Bangladesh',
   hours: null, // e.g. 'Saturday to Thursday, 9:00 AM to 6:00 PM'
   social: [], // e.g. { name: 'LinkedIn', url: 'https://…' }
 }
