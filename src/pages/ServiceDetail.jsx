@@ -1,0 +1,45 @@
+import { Link, useParams } from 'react-router'
+import Cta from '../components/Cta.jsx'
+import ServiceList from '../components/ServiceList.jsx'
+import { serviceBySlug } from '../data/services.js'
+import NotFound from './NotFound.jsx'
+
+export default function ServiceDetail() {
+  const service = serviceBySlug(useParams().slug)
+  if (!service) return <NotFound />
+
+  return (
+    <>
+      <section className="title">
+        <div className="wrap">
+          <Link className="back" to="/services">All services</Link>
+          <h1>{service.name}</h1>
+          <p>{service.intro}</p>
+        </div>
+      </section>
+      <section className="band">
+        <div className="wrap detail">
+          <div>
+            <h2>What is included</h2>
+            <dl>
+              {service.includes.map(([name, text]) => <div key={name}><dt>{name}</dt><dd>{text}</dd></div>)}
+            </dl>
+          </div>
+          <aside>
+            <h2>What you receive</h2>
+            <ul>{service.handover.map((h) => <li key={h}>{h}</li>)}</ul>
+            <h2>Who it suits</h2>
+            <p>{service.fits}</p>
+          </aside>
+        </div>
+      </section>
+      <section className="band ice">
+        <div className="wrap">
+          <div className="head"><h2>Often combined with</h2></div>
+          <ServiceList items={service.related.map(serviceBySlug)} />
+        </div>
+      </section>
+      <Cta title={`Ask about ${service.name.replace(/^[A-Z](?=[a-z])/, (c) => c.toLowerCase())}`} text="Tell us what you have today and what you want to change." topic={service.name} />
+    </>
+  )
+}
