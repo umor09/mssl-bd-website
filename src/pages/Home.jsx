@@ -21,7 +21,10 @@ export default function Home() {
   return (
     <>
       <section className="hero">
-        <img src={photo('hero')} alt="" fetchPriority="high" />
+        <picture>
+          <source media="(max-width: 720px)" srcSet={photo('hero-small')} />
+          <img src={photo('hero')} alt="" fetchPriority="high" />
+        </picture>
         <div className="wrap">
           <h1>The servers, networks and software your business runs on</h1>
           <p>
