@@ -142,6 +142,10 @@ aside dd { margin-top: 4px; }
 .facts > div { display: grid; grid-template-columns: minmax(0, 9.5em) minmax(0, 1fr); gap: 4px 20px; padding: 18px 0; border-top: 1px solid var(--line); }
 .facts dt { font-size: 17px; line-height: 1.55; }
 .facts dd { margin: 0; }
+.facts.one { grid-template-columns: minmax(0, 1fr); margin-top: 26px; }
+.photo { display: block; max-width: 100%; margin-inline: auto; background: #fff; }
+.products .art .photo { max-height: 112px; }
+.products .art .plate { max-height: 112px; }
 .faqs { display: grid; gap: 28px; }
 .faqs dd { max-width: 62ch; }
 .product-title .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 36px clamp(28px, 5vw, 80px); align-items: center; }

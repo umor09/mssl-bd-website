@@ -74,7 +74,56 @@ const art = {
   },
 }
 
+// Items that are not rack panels get their own outline.
+const shapes = {
+  tower: (
+    <svg className="plate" viewBox="0 0 400 190" aria-hidden="true">
+      <path d="M232 16l36 14v142l-36 8z" fill="#0f444f" />
+      <rect x="132" y="16" width="100" height="164" fill="#23798a" />
+      <path d="M132 17h100" stroke="#4fa9b8" strokeWidth="2" />
+      <rect x="142" y="28" width="80" height="16" rx="2" fill="#0a2a31" />
+      <Led x={148} y={34} /><Led x={158} y={34} hot i={3} />
+      {range(4).map((i) => (
+        <g key={i}>
+          <rect x="142" y={54 + i * 21} width="80" height="17" rx="2" fill="#175866" />
+          <path d={`M148 ${64 + i * 21}h50`} stroke="#0a2a31" strokeWidth="4" />
+          <Led x={210} y={60 + i * 21} i={i * 2} />
+        </g>
+      ))}
+      {range(9).map((i) => <path key={i} d={`M${146 + i * 9} 146v24`} stroke="#0a2a31" strokeWidth="4" />)}
+    </svg>
+  ),
+  compact: (
+    <svg className="plate" viewBox="0 0 400 110" aria-hidden="true">
+      <path d="M92 20h216l24 34H68z" fill="#4fa9b8" />
+      <path d="M68 54h264v36H68z" fill="#23798a" />
+      <path d="M68 88h264" stroke="#0f444f" strokeWidth="4" />
+      {range(8).map((i) => <rect key={i} x={150 + i * 21} y="63" width="16" height="15" rx="1" fill="#0a2a31" />)}
+      {range(4).map((i) => <Led key={i} x={84 + i * 13} y={68} i={i * 2} hot={i === 3} />)}
+    </svg>
+  ),
+  cabinet: (
+    <svg className="plate" viewBox="0 0 400 190" aria-hidden="true">
+      <path d="M246 8l34 12v156l-34 8z" fill="#0f444f" />
+      <rect x="142" y="8" width="104" height="176" fill="#175866" />
+      <rect x="152" y="18" width="84" height="154" fill="#0a2a31" />
+      {range(14).map((i) => <path key={i} d={`M156 ${26 + i * 10.6}h76`} stroke="#23798a" strokeWidth="3" strokeDasharray="4 3" />)}
+      <rect x="229" y="84" width="4" height="24" fill="#ff5b3a" />
+    </svg>
+  ),
+  software: (
+    <svg className="plate" viewBox="0 0 400 150" aria-hidden="true">
+      <rect x="92" y="10" width="216" height="130" rx="4" fill="#0a2a31" />
+      <path d="M92 32V14a4 4 0 0 1 4-4h208a4 4 0 0 1 4 4v18z" fill="#23798a" />
+      {range(3).map((i) => <circle key={i} cx={106 + i * 13} cy="21" r="4" fill={i ? '#7fe0d0' : '#ff5b3a'} />)}
+      <rect x="104" y="44" width="50" height="84" fill="#175866" />
+      {range(4).map((i) => <path key={i} d={`M168 ${54 + i * 21}h${[112, 84, 98, 60][i]}`} stroke={i ? '#23798a' : '#7fe0d0'} strokeWidth="8" />)}
+    </svg>
+  ),
+}
+
 export default function Faceplate({ kind }) {
+  if (shapes[kind]) return shapes[kind]
   const { h, body } = art[kind]
   return (
     <svg className="plate" viewBox={`0 0 400 ${h}`} aria-hidden="true">

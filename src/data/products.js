@@ -1,8 +1,5 @@
-// Product ranges the company can quote for. Confirm this list before launch.
-// Each entry creates its own page at /products/<slug>.
-// Key facts for HPE MSA, Dell PowerVault, Cisco routers and firewalls, Windows Server,
-// Microsoft 365 and Oracle were checked on the makers' sites in December 2026. The other
-// entries are general descriptions to confirm. Model numbers and prices are left out.
+// Product ranges, each with its own guide page at /products/<slug>. The models inside
+// each range are in models.js. Confirm both lists before launch.
 export const categories = ['Servers', 'Storage', 'Networking', 'Security', 'Power and racks', 'Software']
 
 export const products = [
@@ -55,7 +52,7 @@ export const products = [
     name: 'HPE ProLiant ML',
     maker: 'HPE',
     category: 'Servers',
-    art: 'server',
+    art: 'tower',
     use: 'Tower servers for branch offices that have no rack.',
     intro: 'The ML line puts ProLiant hardware in a tower case. It stands on the floor or a shelf, so a small office can have a proper server without building a server room.',
     facts: [
@@ -188,7 +185,7 @@ export const products = [
     name: 'Cisco routers',
     maker: 'Cisco',
     category: 'Networking',
-    art: 'switch',
+    art: 'compact',
     use: 'Internet edge and branch-to-branch connections.',
     intro: 'The router is where your network meets your internet providers and your other offices. Cisco makes separate models for small, medium and large sites.',
     facts: [
@@ -232,7 +229,7 @@ export const products = [
     name: 'Microsoft Defender',
     maker: 'Microsoft',
     category: 'Security',
-    art: 'firewall',
+    art: 'software',
     use: 'Managed protection for servers, desktops and laptops.',
     intro: 'Microsoft Defender’s business plans protect company devices and report to one console, so you can see which computer has a problem and act on it.',
     facts: [
@@ -276,7 +273,7 @@ export const products = [
     name: 'Server racks and cabling',
     maker: 'Several makers',
     category: 'Power and racks',
-    art: 'ups',
+    art: 'cabinet',
     use: 'Cabinets, power distribution, patch panels and structured cabling.',
     intro: 'Good cabling outlasts several generations of equipment. We plan the cabinet, the power and the cable routes together, and label every run.',
     facts: [
@@ -298,7 +295,7 @@ export const products = [
     name: 'Windows Server',
     maker: 'Microsoft',
     category: 'Software',
-    art: 'server',
+    art: 'software',
     use: 'Server operating system licences, with setup.',
     intro: 'Windows Server runs shared files, user accounts and many business applications. Licensing it correctly is the difficult part, so we calculate it with you.',
     facts: [
@@ -320,7 +317,7 @@ export const products = [
     name: 'Microsoft 365',
     maker: 'Microsoft',
     category: 'Software',
-    art: 'server',
+    art: 'software',
     use: 'Business email, Office apps and file sharing.',
     intro: 'Microsoft 365 brings company email, Word, Excel, shared files and online meetings into one subscription. We set it up on your own domain and move your old mail across.',
     facts: [
@@ -342,7 +339,7 @@ export const products = [
     name: 'Oracle Database',
     maker: 'Oracle',
     category: 'Software',
-    art: 'storage',
+    art: 'software',
     use: 'Database licensing, installation and tuning.',
     intro: 'Oracle Database sits behind many banking, ERP and reporting systems. We help you choose the edition, plan the server around its licence rules, and install and tune it.',
     facts: [

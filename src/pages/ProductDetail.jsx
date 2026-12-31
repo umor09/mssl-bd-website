@@ -1,8 +1,10 @@
 import { Link, useParams } from 'react-router'
 import Cta from '../components/Cta.jsx'
 import Faceplate from '../components/Faceplate.jsx'
+import ModelList from '../components/ModelList.jsx'
 import ProductList from '../components/ProductList.jsx'
 import ServiceList from '../components/ServiceList.jsx'
+import { modelsIn } from '../data/models.js'
 import { productBySlug, products } from '../data/products.js'
 import { serviceBySlug } from '../data/services.js'
 import NotFound from './NotFound.jsx'
@@ -26,12 +28,14 @@ export default function ProductDetail() {
           </div>
           <div>
             <Faceplate kind={product.art} />
-            <p className="note">
-              {['Microsoft', 'Oracle'].includes(product.maker)
-                ? 'Drawing for illustration. This product is software.'
-                : 'Drawing shows the type of equipment, not the exact model.'}
-            </p>
+            <p className="note">Illustration of the product type.</p>
           </div>
+        </div>
+      </section>
+      <section className="band ice">
+        <div className="wrap">
+          <div className="head"><h2>Models</h2><p>Common choices. Ask us about others in the range.</p></div>
+          <ModelList items={modelsIn(product.slug)} heading="h3" />
         </div>
       </section>
       <section className="band">
