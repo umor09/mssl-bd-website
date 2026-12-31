@@ -11,8 +11,14 @@ export default function Partners() {
         <ul className="partners">
           {partners.map((p) => (
             <li key={p.name}>
-              <div><img src={p.logo} alt="" style={{ width: p.width }} /></div>
-              <span>{p.name}</span>
+              {p.logo ? (
+                <>
+                  <div><img src={p.logo} alt="" style={{ width: p.width }} /></div>
+                  <span>{p.name}</span>
+                </>
+              ) : (
+                <strong>{p.name}</strong>
+              )}
             </li>
           ))}
         </ul>

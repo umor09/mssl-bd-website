@@ -95,6 +95,7 @@ main:focus { outline: 0; }
 
 .partners { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
 .partners li { display: grid; grid-template-rows: 92px 1fr; justify-items: center; gap: 14px; padding: 24px 14px 18px; background: #fff; text-align: center; font-size: 15px; line-height: 1.3; color: var(--soft); }
+.partners strong { grid-row: 1 / -1; align-self: center; font-size: 19px; line-height: 1.2; color: var(--ink); }
 .partners div { display: grid; place-items: center; width: 100%; }
 .partners img { display: block; max-width: 100%; height: auto; transition: scale .25s ease-out; }
 .partners li { transition: translate .25s ease-out, box-shadow .25s ease-out; }
